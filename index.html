@@ -3,100 +3,145 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Turbo AI Powered Search | Top Speed Appliance</title>
+<title>Turbo AI — Super Search Engine | Top Speed Appliance</title>
 <link rel="canonical" href="https://topspeedserviceos.com/search">
-<meta name="description" content="Turbo AI Powered Search — find Top Speed Appliance services, symptom help, cities and answers with AI that understands what you mean. Refrigerator, washer, dryer, oven, dishwasher repair across 65 South Florida cities." />
-<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
-<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-<link rel="manifest" href="/manifest.webmanifest" />
-<meta name="theme-color" content="#0A265C" />
+<meta name="description" content="Turbo AI — the Super Search Engine. Ask anything about your appliances, find local repair, diagnose a problem, book a technician, find parts or shop appliances. Muse AI main engine, OpenAI second, and the open web for anything else." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230A265C'/%3E%3Cpath d='M36 6 L16 36 h12 L26 58 L48 26 H35 Z' fill='%23E8232A'/%3E%3C/svg%3E" />
+<meta name="theme-color" content="#05080F" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --navy:#0A265C; --navy-2:#071A40;
-  --blue:#0B7CFF; --sky:#EAF3FF;
-  --red:#E31E24;
-  --ink:#0C1B33; --body:#33445E; --muted:#71809A;
-  --bg:#F3F6FB; --surface:#FFFFFF; --line:#D9E3F2;
-  --shadow:0 18px 44px rgba(10,38,92,.14);
+  --bg:#05080F; --panel:#0C1220; --panel-2:#0A101D;
+  --line:#1E2B47; --line-soft:#16223B;
+  --ink:#F2F5FA; --body:#B9C4D8; --muted:#8494B1;
+  --red:#E8232A; --navy:#0A265C; --navy-btn:#12306E;
+  --blue:#5EA2FF; --gold-bg:#171307; --gold-line:#3A2F14;
 }
 *{box-sizing:border-box}
 body{margin:0;font-family:"Inter",system-ui,sans-serif;background:var(--bg);color:var(--ink)}
 a{color:var(--blue)}
-.topbar{background:var(--navy);color:#fff}
-.topbar-in{max-width:860px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:12px}
-.topbar b{font-family:"Archivo";letter-spacing:.02em}
-.topbar nav{margin-left:auto;display:flex;gap:16px;font-size:14.5px;font-weight:700}
-.topbar nav a{color:#D7E5FA;text-decoration:none}
-.wrap{max-width:860px;margin:0 auto;padding:26px 18px 54px}
-h1{font-family:"Archivo";font-size:clamp(28px,5vw,40px);margin:6px 0 8px;color:var(--navy)}
-h1 .turbo{color:var(--red)}
-.lede{color:var(--body);font-size:16.5px;line-height:1.55;margin:0 0 20px;max-width:660px}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:18px}
-.ts-form{display:flex;gap:8px}
-.ts-form input{flex:1;min-width:0;padding:13px 15px;border:1.5px solid #A9BEE0;border-radius:12px;font:inherit;font-size:16px;background:#fff}
-.ts-form input::placeholder{color:#7186A6;opacity:1}
-.ts-form button{border:none;border-radius:11px;padding:0 18px;font-weight:700;cursor:pointer;font-size:15px}
+.wrap{max-width:720px;margin:0 auto;padding:30px 18px 54px}
+.logo{display:flex;align-items:center;gap:13px;justify-content:center;margin-top:8px}
+.logo-mark{width:58px;height:58px;border-radius:15px;background:linear-gradient(145deg,#0D2A63,#071A40);display:flex;align-items:center;justify-content:center;flex:none;box-shadow:0 8px 24px rgba(10,38,92,.55)}
+.logo-word{font-family:"Archivo";font-weight:900;font-size:31px;letter-spacing:.015em;line-height:1;color:#E8EDF6}
+.logo-word .ai{color:var(--red)}
+.logo-sub{font-size:11.5px;font-weight:700;letter-spacing:.32em;color:#93A3BE;margin-top:5px}
+h1{font-family:"Archivo";font-weight:800;font-size:clamp(27px,6vw,37px);line-height:1.22;text-align:center;margin:30px 0 22px;color:#fff}
+.askcard{background:var(--panel);border:1px solid var(--line);border-radius:26px;padding:18px 18px 14px;box-shadow:0 22px 50px rgba(0,0,0,.45)}
+.askcard textarea{width:100%;border:none;background:transparent;color:var(--ink);font:inherit;font-size:17.5px;line-height:1.45;resize:none;outline:none;min-height:56px}
+.askcard textarea::placeholder{color:#7787A3;opacity:1}
+.askrow{display:flex;align-items:center;gap:8px;margin-top:6px}
+.iconbtn{width:40px;height:40px;border-radius:50%;border:1px solid transparent;background:transparent;color:#9FB0CC;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none;text-decoration:none}
+.iconbtn:hover{border-color:var(--line);color:#D7E2F5}
+.modelpill{margin-left:auto;position:relative;flex:none}
+.modelpill select{appearance:none;-webkit-appearance:none;background:var(--panel-2);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:9px 34px 9px 15px;font:inherit;font-size:14.5px;font-weight:600;cursor:pointer;max-width:210px}
+.modelpill:after{content:"";position:absolute;right:14px;top:50%;width:8px;height:8px;border-right:2px solid #8494B1;border-bottom:2px solid #8494B1;transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.actions{display:flex;gap:9px;margin-top:14px}
+.actions button{flex:1;border:none;border-radius:13px;padding:13px 10px;font:inherit;font-weight:700;font-size:15.5px;cursor:pointer}
 #tsSearchBtn{background:var(--red);color:#fff}
-#tsAskBtn{background:var(--navy);color:#fff}
-@media(max-width:640px){.ts-form{flex-wrap:wrap}.ts-form input{flex:1 1 100%}.ts-form button{flex:1;padding:12px 10px}}
-.ts-chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
-.ts-chips button{border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:6px 11px;font-size:13.5px;font-weight:600;cursor:pointer}
-.ts-status{color:var(--muted);font-size:13.5px;margin:14px 2px 0;min-height:18px}
-.ts-answer{display:none;background:var(--sky);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:16px;line-height:1.55;font-size:15.5px;white-space:pre-wrap}
-.ts-answer .ts-cites{margin-top:10px;display:flex;gap:7px;flex-wrap:wrap}
-.ts-answer .ts-cites a{background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:13px;font-weight:700;text-decoration:none}
+#tsAskBtn{background:var(--navy-btn);color:#fff}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.card{background:var(--panel);border:1px solid var(--line-soft);border-radius:20px;padding:18px 16px 20px;min-height:118px;display:flex;flex-direction:column;gap:12px;cursor:pointer;text-align:left;font:inherit;color:var(--ink);text-decoration:none;width:100%}
+.card:hover{border-color:var(--line)}
+.card .ic{color:#8FA8CF;display:flex}
+.card .lb{font-weight:700;font-size:17.5px;line-height:1.3;color:#EDF1F9}
+.ts-status{color:var(--muted);font-size:13.5px;margin:16px 2px 0;min-height:18px;text-align:center}
+.ts-answer{display:none;background:#0B1830;border:1px solid #1D3461;border-radius:16px;padding:15px 17px;margin-top:16px;line-height:1.6;font-size:15.5px;white-space:pre-wrap;color:#E4EBF8}
+.ts-answer .ts-cites{margin-top:11px;display:flex;gap:7px;flex-wrap:wrap;white-space:normal}
+.ts-answer .ts-cites a{background:#0C1220;border:1px solid var(--line);border-radius:999px;padding:4px 11px;font-size:13px;font-weight:700;text-decoration:none;color:var(--blue)}
 .ts-recs{margin-top:16px;display:none;flex-direction:column;gap:7px}
 .ts-recs .ts-rec-h{font-size:11.5px;font-weight:800;letter-spacing:.07em;color:var(--muted);text-transform:uppercase}
-.ts-rec{background:#FFF7E8;border:1px solid #F0DFAE;border-radius:12px;padding:9px 11px;font-size:14px;line-height:1.45}
-.ts-rec b{color:var(--navy)}
+.ts-rec{background:var(--gold-bg);border:1px solid var(--gold-line);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.45;color:#E8DFC8}
+.ts-rec b{color:#FFD97A}
 .ts-rec a{font-weight:800;color:var(--blue);white-space:nowrap;text-decoration:none}
-.ts-modelrow{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}
-.ts-modelrow label{font-size:13px;font-weight:700;color:var(--muted)}
-.ts-modelrow select{padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;font:inherit;font-size:13.5px;background:#fff;color:var(--ink);max-width:100%}
 .ts-results{margin-top:16px;display:flex;flex-direction:column;gap:10px}
-.ts-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px 15px}
-.ts-card .ts-tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--navy);background:var(--sky);border-radius:6px;padding:2px 7px;margin-bottom:6px}
-.ts-card a.ts-title{display:block;font-weight:700;font-size:16.5px;color:var(--navy);text-decoration:none;margin-bottom:4px}
+.ts-card{background:var(--panel);border:1px solid var(--line-soft);border-radius:16px;padding:14px 16px}
+.ts-card .ts-tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#9FC0FF;background:#10234A;border-radius:6px;padding:2px 7px;margin-bottom:6px}
+.ts-card a.ts-title{display:block;font-weight:700;font-size:16.5px;color:#DCE8FF;text-decoration:none;margin-bottom:4px}
 .ts-card a.ts-title:hover{color:var(--blue)}
 .ts-card p{margin:0;color:var(--body);font-size:14.5px;line-height:1.5}
-.ts-foot{margin-top:26px;color:var(--muted);font-size:13.5px;line-height:1.6}
+.ts-foot{margin-top:30px;color:var(--muted);font-size:13.5px;line-height:1.65;text-align:center}
 .ts-foot a{font-weight:700}
+.ts-foot nav{display:flex;gap:16px;justify-content:center;margin-bottom:12px;font-size:14px;font-weight:700;flex-wrap:wrap}
+.ts-foot nav a{color:#C6D4EC;text-decoration:none}
+@media(max-width:420px){.card .lb{font-size:16px}.logo-word{font-size:27px}}
 </style>
 </head>
 <body>
-<div class="topbar"><div class="topbar-in">
-  <b>TOP SPEED APPLIANCE</b>
-  <nav><a href="https://topspeedserviceos.com/">Home</a><a href="https://topspeedserviceos.com/book">Book</a><a href="https://topspeedserviceos.com/speedy">Speedy AI</a><a href="tel:+18444607038">(844) 460-7038</a></nav>
-</div></div>
 <div class="wrap">
-  <h1><span class="turbo">Turbo</span> AI Powered Search</h1>
-  <p class="lede">Search the way you talk. Describe the problem — “fridge warm but freezer cold” — or ask a straight question, and Turbo finds the right Top Speed service, city page, or answer.</p>
-  <div class="panel">
-    <form class="ts-form" id="tsForm">
-      <input id="tsQ" type="search" autocomplete="off" placeholder="Try: dryer not heating · appliance repair in Sunrise · how much is the diagnostic" aria-label="Search Top Speed Appliance" />
+  <div class="logo" aria-label="Turbo AI — Super Search Engine">
+    <div class="logo-mark" aria-hidden="true">
+      <svg width="34" height="34" viewBox="0 0 64 64"><path d="M36 6 L16 36 h12 L26 58 L48 26 H35 Z" fill="#E8232A"/></svg>
+    </div>
+    <div>
+      <div class="logo-word">TURBO <span class="ai">AI</span></div>
+      <div class="logo-sub">SUPER SEARCH ENGINE</div>
+    </div>
+  </div>
+
+  <h1>What can Turbo help you with?</h1>
+
+  <form id="tsForm">
+    <div class="askcard">
+      <textarea id="tsQ" rows="2" autocomplete="off" placeholder="Ask anything about your appliances…" aria-label="Ask Turbo AI anything about your appliances"></textarea>
+      <div class="askrow">
+        <a class="iconbtn" href="https://topspeedserviceos.com/speedy" aria-label="Photo diagnosis with Speedy AI" title="Photo diagnosis — Speedy AI">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+        </a>
+        <button class="iconbtn" type="button" id="tsMic" aria-label="Voice input" title="Voice input">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+        </button>
+        <div class="modelpill">
+          <select id="tsModel" aria-label="Answer engine — Turbo Auto picks the best AI">
+            <option value="" selected>Turbo Auto</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="actions">
       <button type="submit" id="tsSearchBtn">Search</button>
       <button type="button" id="tsAskBtn">Ask Turbo</button>
-    </form>
-    <div class="ts-chips" id="tsChips">
-      <button type="button">dryer not heating</button>
-      <button type="button">fridge not cooling</button>
-      <button type="button">appliance repair in Fort Lauderdale</button>
-      <button type="button">how much is the diagnostic</button>
-      <button type="button">do you have a warranty</button>
     </div>
-    <div class="ts-modelrow">
-      <label for="tsModel">Answer model</label>
-      <select id="tsModel" aria-label="Choose the AI model for Ask Turbo"></select>
-    </div>
-    <div class="ts-status" id="tsStatus"></div>
-    <div class="ts-answer" id="tsAnswer"></div>
-    <div class="ts-recs" id="tsRecs"></div>
-    <div class="ts-results" id="tsResults"></div>
+  </form>
+
+  <div class="grid">
+    <button class="card" type="button" data-act="local">
+      <span class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+      <span class="lb">Find local<br>repair</span>
+    </button>
+    <button class="card" type="button" data-act="diagnose">
+      <span class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>
+      <span class="lb">Diagnose<br>appliance</span>
+    </button>
+    <a class="card" href="https://topspeedserviceos.com/speedy">
+      <span class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="17" y2="12"/></svg></span>
+      <span class="lb">Identify<br>model</span>
+    </a>
+    <a class="card" href="https://topspeedserviceos.com/book">
+      <span class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+      <span class="lb">Book a<br>technician</span>
+    </a>
+    <button class="card" type="button" data-act="parts">
+      <span class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></span>
+      <span class="lb">Find<br>replacement<br>parts</span>
+    </button>
+    <a class="card" href="https://topspeedappliances.com">
+      <span class="ic"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></span>
+      <span class="lb">Shop<br>appliances</span>
+    </a>
   </div>
-  <p class="ts-foot">Turbo is a smart AI search engine — not a list of links. It covers Top Speed services, symptom guides, all 65 service cities, company answers, and used appliances for sale, and for anything beyond Top Speed it searches the open web and answers with sources. Muse AI is the main engine, OpenAI second — with Speedy AI recommendations on every search. Ready to book? <a href="https://topspeedserviceos.com/book">Book a repair</a> or call <a href="tel:+18444607038">(844) 460-7038</a> — Monday to Friday, 8 AM to 7 PM.</p>
+
+  <div class="ts-status" id="tsStatus"></div>
+  <div class="ts-answer" id="tsAnswer"></div>
+  <div class="ts-recs" id="tsRecs"></div>
+  <div class="ts-results" id="tsResults"></div>
+
+  <div class="ts-foot">
+    <nav><a href="https://topspeedserviceos.com/">Home</a><a href="https://topspeedserviceos.com/book">Book</a><a href="https://topspeedserviceos.com/speedy">Speedy AI</a><a href="tel:+18444607038">(844) 460-7038</a></nav>
+    <p>Turbo is a smart AI search engine — not a list of links. It covers Top Speed services, symptom guides, all 65 service cities, company answers, and used appliances for sale, and for anything beyond Top Speed it searches the open web and answers with sources. Muse AI is the main engine, OpenAI second — with Speedy AI recommendations on every search. Ready to book? <a href="https://topspeedserviceos.com/book">Book a repair</a> or call <a href="tel:+18444607038">(844) 460-7038</a> — Monday to Friday, 8 AM to 7 PM.</p>
+  </div>
 </div>
 <script>
 var TS_API = 'https://top-speed-service-os.vercel.app/api/v1';
@@ -150,7 +195,7 @@ function tsSearch(q, keepAnswer) {
     .then(function (res) { return res.json(); })
     .then(function (data) {
       if (!data.ok) { tsStatus.textContent = 'Search hit a problem — please try again.'; return; }
-      tsStatus.textContent = data.count + ' result' + (data.count === 1 ? '' : 's') + ' · Turbo Super Search — services, cities, FAQs, shop and more';
+      tsStatus.textContent = data.count + ' result' + (data.count === 1 ? '' : 's') + ' · Turbo Super Search — services, cities, FAQs, shop, the web and more';
       tsRenderRecs(data.recommendations);
       tsRenderResults(data.results || []);
       if (!data.count) tsStatus.textContent = 'No matches — try different words, or call (844) 460-7038.';
@@ -159,18 +204,25 @@ function tsSearch(q, keepAnswer) {
 }
 function tsAsk(q) {
   if (!q) return;
-  tsStatus.textContent = 'Turbo is checking Top Speed’s published information…';
+  tsStatus.textContent = 'Turbo is thinking…';
   var sel = document.getElementById('tsModel');
-  var parts = (sel.value || 'openai:gpt-4o-mini').split(':');
+  var body = { question: q };
+  if (sel.value) {
+    var parts = sel.value.split(':');
+    body.provider = parts[0];
+    body.model = parts.slice(1).join(':');
+  }
   fetch(TS_API + '/turbo-search/ask', {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
-    body: JSON.stringify({ question: q, provider: parts[0], model: parts.slice(1).join(':') })
+    body: JSON.stringify(body)
   })
     .then(function (res) { return res.json(); })
     .then(function (data) {
       if (!data.ok) { tsStatus.textContent = data.error || 'Ask hit a problem — please try again.'; return; }
-      tsStatus.textContent = '';
+      tsStatus.textContent = data.provider
+        ? 'Answered by ' + data.provider + (data.source === 'web' ? ' · from the open web' : '')
+        : '';
       tsAnswer.textContent = '';
       tsAnswer.appendChild(document.createTextNode(data.answer || ''));
       if (data.citations && data.citations.length) {
@@ -193,11 +245,30 @@ document.getElementById('tsForm').addEventListener('submit', function (ev) {
   tsSearch(tsQ.value.trim());
 });
 document.getElementById('tsAskBtn').addEventListener('click', function () { tsAsk(tsQ.value.trim()); });
-document.getElementById('tsChips').addEventListener('click', function (ev) {
-  if (ev.target && ev.target.tagName === 'BUTTON') {
-    tsQ.value = ev.target.textContent;
-    tsSearch(tsQ.value.trim());
-  }
+tsQ.addEventListener('keydown', function (ev) {
+  if (ev.key === 'Enter' && !ev.shiftKey) { ev.preventDefault(); tsAsk(tsQ.value.trim()); }
+});
+document.querySelectorAll('.card[data-act]').forEach(function (card) {
+  card.addEventListener('click', function () {
+    var act = card.getAttribute('data-act');
+    if (act === 'local') { tsQ.value = 'appliance repair near me'; tsSearch(tsQ.value); }
+    if (act === 'parts') { tsQ.value = 'replacement parts'; tsSearch(tsQ.value); }
+    if (act === 'diagnose') {
+      tsQ.focus();
+      tsStatus.textContent = 'Describe the symptom — what is the appliance doing or not doing? Or tap the camera for a photo diagnosis with Speedy.';
+    }
+  });
+});
+document.getElementById('tsMic').addEventListener('click', function () {
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { tsStatus.textContent = 'Voice input is not available in this browser — type your question instead.'; return; }
+  var rec = new SR();
+  rec.lang = 'en-US';
+  rec.interimResults = false;
+  tsStatus.textContent = 'Listening… speak now.';
+  rec.onresult = function (ev) { tsQ.value = ev.results[0][0].transcript; tsStatus.textContent = ''; };
+  rec.onerror = function () { tsStatus.textContent = 'Voice input did not catch that — try again or type it.'; };
+  rec.start();
 });
 var initialQ = new URLSearchParams(location.search).get('q');
 if (initialQ) { tsQ.value = initialQ; tsSearch(initialQ); }
@@ -207,19 +278,18 @@ fetch(TS_API + '/turbo-search/status')
     var sel = document.getElementById('tsModel');
     (data.models || []).forEach(function (group) {
       var og = document.createElement('optgroup');
-      og.label = group.name + (group.status === 'CONNECTED' ? '' : ' — not connected yet');
+      og.label = group.name + (group.role === 'main' ? ' — main engine' : group.role === 'second' ? ' — second engine' : '') + (group.status === 'CONNECTED' ? '' : ' — not connected yet');
       (group.models || []).forEach(function (m) {
         var opt = document.createElement('option');
         opt.value = group.provider + ':' + m;
         opt.textContent = m;
         if (group.status !== 'CONNECTED') opt.disabled = true;
-        if (group.provider === 'openai' && m === group.defaultModel) opt.selected = true;
         og.appendChild(opt);
       });
       sel.appendChild(og);
     });
   })
-  .catch(function () { /* the picker is an enhancement; Ask still defaults to OpenAI */ });
+  .catch(function () { /* Turbo Auto still works — the server picks the engine */ });
 </script>
 </body>
 </html>
