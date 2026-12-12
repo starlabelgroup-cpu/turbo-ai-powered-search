@@ -187,18 +187,56 @@ function tsRenderResults(results) {
     tsResults.appendChild(card);
   });
 }
+/* P-128 (2026-12-12) relevance floor (standalone app): the super
+   search API tail surfaced cross-appliance pages in the top results
+   for appliance-symptom queries (e.g. "dryer not heating" returned
+   Professional Hair Dryer + Refrigerator not cooling). For a query
+   naming an appliance family plus a symptom, keep only results that
+   actually mention that family (title/id/snippet), excluding
+   lookalikes (hair dryer for a clothes-dryer query, dishwasher for
+   a washer query). Non-symptom queries pass through untouched. */
+var TS_FAMILIES = [
+  { q: /\bhair dryer\b/, keep: /hair dryer/i, drop: null },
+  { q: /\bdryer\b|\btumble dryer\b/, keep: /\bdryer\b|dryer vent|vent cleaning/i, drop: /hair dryer/i },
+  { q: /\bdishwasher\b/, keep: /\bdishwasher\b/i, drop: null },
+  { q: /\bwasher\b|washing machine/, keep: /\bwasher\b|washing machine/i, drop: /dishwasher/i },
+  { q: /refrigerator|\bfridge\b/, keep: /refrigerator|\bfridge\b|freezer|ice maker/i, drop: null },
+  { q: /\bfreezer\b|ice maker/, keep: /freezer|ice maker|refrigerator|\bfridge\b/i, drop: null },
+  { q: /\boven\b|\brange\b|\bstove\b|cooktop/, keep: /\boven\b|\brange\b|\bstove\b|cooktop/i, drop: null },
+  { q: /\bmicrowave\b/, keep: /\bmicrowave\b/i, drop: null },
+  { q: /garbage disposal|\bdisposal\b/, keep: /disposal/i, drop: null },
+  { q: /water heater/, keep: /water heater/i, drop: null },
+  { q: /air condition|\bac\b|\bhvac\b/, keep: /air condition|\bac\b|\bhvac\b|cooling/i, drop: null }
+];
+var TS_SYMPTOM = /not |won't|wont|leak|heat|cool|drain|noise|nois|squeal|thump|vibrat|broken|error|stop|stuck|smell|burn|flood|overflow|spin|tumbl|start|turn on|power|ice|frost|warm|cold|hot|slow|long|two cycles|damp|wet|dry/i;
+function tsRelevanceFloor(q, results) {
+  var query = String(q || '').toLowerCase();
+  if (!TS_SYMPTOM.test(query)) return results;
+  var fam = null;
+  for (var i = 0; i < TS_FAMILIES.length; i++) {
+    if (TS_FAMILIES[i].q.test(query)) { fam = TS_FAMILIES[i]; break; }
+  }
+  if (!fam) return results;
+  var kept = (results || []).filter(function (r) {
+    var text = [r.title, r.id, r.snippet, r.url].join(' ');
+    if (fam.drop && fam.drop.test(text) && !fam.keep.test(String(r.title || '').replace(fam.drop, ''))) return false;
+    return fam.keep.test(text);
+  });
+  return kept.length ? kept : results;
+}
 function tsSearch(q, keepAnswer) {
   if (!q) return;
   if (!keepAnswer) tsAnswer.style.display = 'none';
   tsStatus.textContent = 'Searching everything…';
-  fetch(TS_API + '/turbo-search/search?sources=super&limit=8&q=' + encodeURIComponent(q))
+  fetch(TS_API + '/turbo-search/search?sources=super&limit=12&q=' + encodeURIComponent(q))
     .then(function (res) { return res.json(); })
     .then(function (data) {
       if (!data.ok) { tsStatus.textContent = 'Search hit a problem — please try again.'; return; }
-      tsStatus.textContent = data.count + ' result' + (data.count === 1 ? '' : 's') + ' · Turbo Super Search — services, cities, FAQs, shop, the web and more';
+      var floored = tsRelevanceFloor(q, data.results || []).slice(0, 8);
+      tsStatus.textContent = floored.length + ' result' + (floored.length === 1 ? '' : 's') + ' · Turbo Super Search — services, cities, FAQs, shop, the web and more';
       tsRenderRecs(data.recommendations);
-      tsRenderResults(data.results || []);
-      if (!data.count) tsStatus.textContent = 'No matches — try different words, or call (844) 460-7038.';
+      tsRenderResults(floored);
+      if (!floored.length) tsStatus.textContent = 'No matches — try different words, or call (844) 460-7038.';
     })
     .catch(function () { tsStatus.textContent = 'Search hit a problem — please try again.'; });
 }
