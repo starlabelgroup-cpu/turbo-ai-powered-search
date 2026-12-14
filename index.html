@@ -77,6 +77,14 @@ h1{font-family:"Archivo";font-weight:800;font-size:clamp(27px,6vw,37px);line-hei
 .ts-plus-cta{flex:none;font-weight:800;font-size:15px;color:#fff;background:#E8232A;border-radius:999px;padding:10px 18px}
 @media(max-width:420px){.card .lb{font-size:16px}.logo-word{font-size:27px}}
 </style>
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0a0f1e">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Turbo AI">
+<link rel="apple-touch-icon" href="/api/pwa-icon?size=192">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
 </head>
 <body>
 <div class="wrap">
@@ -375,5 +383,6 @@ fetch(TS_API + '/turbo-search/status')
   })
   .catch(function () { /* Turbo Auto still works — the server picks the engine */ });
 </script>
+<script src="/pwa.js" defer></script>
 </body>
 </html>
